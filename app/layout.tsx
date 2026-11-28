@@ -5,7 +5,7 @@ import Footer from "@/app/components/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jude-play.com"),
+  metadataBase: new URL("https://www.jude-play.com"),
   title: "JUDE Play",
   description: "Play the best HTML5 browser games online instantly.",
   verification: {
