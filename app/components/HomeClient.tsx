@@ -4,9 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight, ChevronRight, Clock3, Flame, Gamepad2,
-  Grid2X2, Heart, Menu, Sparkles, Trophy, X, Zap,
+  Grid2X2, Heart, Menu, Sparkles, X, Zap,
 } from "lucide-react";
 import { supabase } from "@/app/lib/supabase";
+import LatestArticles from "@/app/blog/LatestArticles";
 
 const SPACE_SHOOTER_URL = "https://jude-space-shooter.vercel.app/";
 const SPACE_SHOOTER_IMAGE = "/images/jude-space-shooter.webp";
@@ -114,6 +115,10 @@ export default function HomeClient({ initialGames }: Props) {
   const latest = games; // app/page.tsx already sorts by created_at descending
   const lahza = games.find((game) => /lahza|لحظة/i.test(`${game.slug} ${game.title}`));
   const judoku = games.find((game) => game.slug === "judoku");
+  // On a small catalogue, do not repeat the same games across several shelves.
+  const compactCatalogue = games.length <= 6;
+  const originalGames = [judoku, lahza].filter((game): game is Game => Boolean(game));
+  const showcaseGames = [...originalGames, ...games.filter((game) => !originalGames.some((g) => g.id === game.id))].slice(0, 6);
   const topPicks = popular.slice(0, 10);
   const featured = popular.slice(10, 26);
   const filtered = useMemo(() => games.filter((game) => {
@@ -131,7 +136,7 @@ export default function HomeClient({ initialGames }: Props) {
     setQuery("");
     setPage(1);
     setMenuOpen(false);
-    document.getElementById("game-library")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => document.getElementById("game-library")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
   }
   function scrollToLibrary() {
     document.getElementById("game-library")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -235,74 +240,58 @@ export default function HomeClient({ initialGames }: Props) {
 
         <div className="min-w-0 px-4 pb-16 pt-5 sm:px-6 lg:px-7">
           {!query.trim() && category === "All" && <>
-            {recentlyPlayed.length > 0 && <section id="continue-playing" className="mb-7">
+            <section className="mb-9 overflow-hidden rounded-[26px] border border-white/10 bg-[#14182b] shadow-[0_16px_55px_rgba(0,0,0,.22)]" aria-label="Welcome to JUDE PLAY">
+              <div className="grid items-stretch md:grid-cols-[1fr_1.06fr]">
+                <div className="relative z-10 flex flex-col items-start justify-center gap-4 p-6 sm:p-9 lg:p-11">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-cyan-300"><Zap size={13}/> JUDE GAME STUDIO</span>
+                  <h1 className="max-w-xl text-3xl font-black leading-tight tracking-tight sm:text-4xl xl:text-5xl">Great games. <span className="text-violet-400">Just one click away.</span></h1>
+                  <p className="max-w-lg text-sm leading-7 text-slate-300 sm:text-base">Play free original browser games, challenge yourself, and discover fresh gaming guides — all in one place. No downloads required.</p>
+                  <div className="flex flex-wrap gap-3 pt-1">
+                    <button onClick={() => document.getElementById("jude-originals")?.scrollIntoView({ behavior: "smooth" })} className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-violet-500"><Gamepad2 size={17}/> Explore games <ChevronRight size={16}/></button>
+                    <Link href="/blog" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-5 py-3 text-sm font-bold text-white transition hover:bg-white/[0.12]">Gaming guides <ArrowUpRight size={15}/></Link>
+                  </div>
+                </div>
+                <a href={SPACE_SHOOTER_URL} target="_blank" rel="noopener noreferrer" className="group relative min-h-[235px] overflow-hidden bg-[#081527] md:min-h-[330px]" aria-label="Play JUDE Space Shooter (opens in a new tab)">
+                  <img src={SPACE_SHOOTER_IMAGE} alt="JUDE Space Shooter game artwork" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080d19]/95 via-transparent to-transparent md:bg-gradient-to-r md:from-[#14182b]/70 md:via-transparent md:to-transparent"/>
+                  <span className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-black/55 px-3 py-2 text-xs font-bold text-white backdrop-blur">Play Space Shooter <ArrowUpRight size={14}/></span>
+                </a>
+              </div>
+            </section>
+
+            {recentlyPlayed.length > 0 && <section id="continue-playing" className="mb-8">
               <h2 className="mb-3 flex items-center gap-2 text-lg font-extrabold sm:text-xl"><Clock3 size={19} className="text-violet-400"/> Continue playing</h2>
               <div className="flex snap-x gap-2.5 overflow-x-auto pb-3 [scrollbar-width:thin] [scrollbar-color:#41415e_transparent]">
-                {recentlyPlayed.map((game) => <div className="w-[94px] shrink-0 snap-start sm:w-[112px]" key={game.id}><GameTile game={game}/></div>)}
+                {recentlyPlayed.map((game) => <div className="w-[105px] shrink-0 snap-start sm:w-[125px]" key={game.id}><GameTile game={game}/></div>)}
               </div>
             </section>}
 
-            <section className="mb-8">
-              <div className="mb-3 flex items-center justify-between gap-2"><h2 className="flex items-center gap-2 text-lg font-extrabold sm:text-xl"><Trophy size={19} className="text-amber-400"/> Top picks for you</h2><Link href="/top-games" className="text-xs font-bold text-violet-300 hover:text-white">View more ›</Link></div>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8">
-                {/* JUDE original prominently positioned, like the reference mosaic */}
-                <a href={SPACE_SHOOTER_URL} target="_blank" rel="noopener noreferrer" className="group relative col-span-2 row-span-2 min-h-[220px] overflow-hidden rounded-2xl border border-cyan-500/25 bg-[#101526] sm:min-h-0">
-                  <img src={SPACE_SHOOTER_IMAGE} alt="JUDE Space Shooter" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"/>
-                  <span className="absolute left-3 top-3 rounded-full bg-black/65 px-2 py-1 text-[10px] font-bold tracking-wider text-cyan-300">JUDE ORIGINAL</span>
-                  <div className="absolute bottom-4 left-4 right-4"><p className="text-lg font-black sm:text-2xl">JUDE Space Shooter</p><p className="mt-1 text-xs text-slate-300">Play original space combat <ArrowUpRight size={13} className="inline"/></p></div>
-                </a>
-                {lahza && <div className="col-span-2 row-span-2"><GameTile game={lahza} large/></div>}
-                {topPicks.filter((g) => g.id !== lahza?.id).slice(0, 8).map((game) => <GameTile key={game.id} game={game}/>)}
+            <section id="jude-originals" className="mb-10 scroll-mt-24">
+              <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div><h2 className="flex items-center gap-2 text-xl font-extrabold sm:text-2xl"><Zap size={21} className="text-cyan-300"/> Explore our games</h2><p className="mt-1.5 text-sm text-slate-400">Made to play instantly — on desktop or mobile.</p></div>
+                {!compactCatalogue && <Link href="/jude-originals" className="text-xs font-bold text-violet-300 hover:text-white">JUDE Originals <ChevronRight size={15} className="inline"/></Link>}
+              </div>
+              <div className={`grid grid-cols-2 gap-3 sm:gap-4 ${compactCatalogue ? "max-w-[920px]" : "md:grid-cols-3 xl:grid-cols-4"}`}>
+                {showcaseGames.map((game) => <GameTile key={game.id} game={game} showDetails/>)}
               </div>
             </section>
 
-            <RowSection title="Featured games" items={featured} href="/top-games" icon={<Sparkles size={19} className="text-fuchsia-400"/>}/>
-            <RowSection title="New games" items={latest.slice(0, 18)} href="/new-games" icon={<Clock3 size={19} className="text-cyan-400"/>}/>
-            <RowSection title="Popular games" items={popular.slice(0, 18)} href="/top-games" icon={<Flame size={19} className="text-orange-400"/>}/>
+            {!compactCatalogue && <>
+              <RowSection title="New releases" items={latest.slice(0, 12)} href="/new-games" icon={<Clock3 size={19} className="text-cyan-400"/>}/>
+              {games.length > 12 && <RowSection title="Popular right now" items={topPicks} href="/top-games" icon={<Flame size={19} className="text-orange-400"/>}/>}
+              {games.length > 26 && <RowSection title="More to discover" items={featured} href="/top-games" icon={<Sparkles size={19} className="text-fuchsia-400"/>}/>}
+            </>}
 
-            <section id="jude-originals" className="mb-9">
-              <h2 className="mb-3 flex items-center gap-2 text-lg font-extrabold sm:text-xl"><Zap size={19} className="text-cyan-300"/> JUDE Game Studio Originals</h2>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <a href={SPACE_SHOOTER_URL} target="_blank" rel="noopener noreferrer" className="group relative aspect-[16/8] overflow-hidden rounded-2xl border border-violet-400/25 bg-[#111526]">
-                  <img src={SPACE_SHOOTER_IMAGE} alt="JUDE Space Shooter" loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105"/>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"/>
-                  <div className="absolute bottom-4 left-4"><span className="text-[10px] font-bold text-cyan-300">JUDE ORIGINAL</span><h3 className="text-xl font-extrabold">Space Shooter</h3></div>
-                </a>
-                {lahza && <Link href={`/game/${lahza.slug}`} className="group relative aspect-[16/8] overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#111526]">
-                  {lahza.image && <img src={lahza.image} alt={lahza.title} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105"/>}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"/>
-                  <div className="absolute bottom-4 left-4"><span className="text-[10px] font-bold text-cyan-300">JUDE ORIGINAL</span><h3 className="text-xl font-extrabold">LAHZA</h3></div>
-                </Link>}
-                {judoku && (
-  <Link
-    href={`/game/${judoku.slug}`}
-    className="group relative aspect-[16/8] overflow-hidden rounded-2xl border border-amber-400/25 bg-[#111526]"
-  >
-    {judoku.image && (
-      <img
-        src={judoku.image}
-        alt="JUDOKU"
-        loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-      />
-    )}
-
-    <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent" />
-
-    <div className="absolute bottom-4 left-4">
-      <span className="text-[10px] font-bold text-cyan-300">
-        JUDE ORIGINAL
-      </span>
-      <h3 className="text-xl font-extrabold">JUDOKU</h3>
-    </div>
-  </Link>
-)}
+            <div className="mb-9 rounded-2xl border border-violet-400/15 bg-gradient-to-r from-[#1b1b38] via-[#19172d] to-[#121d32] p-5 sm:p-7">
+              <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <div><span className="text-[11px] font-extrabold uppercase tracking-[.16em] text-cyan-300">BEYOND THE GAMES</span><h2 className="mt-2 text-xl font-black sm:text-2xl">Tips, news & gaming guides</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Get useful guides for popular games, consoles, and everything happening in gaming.</p></div>
+                <Link href="/blog" className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-violet-300/25 bg-violet-600/25 px-4 py-3 text-sm font-extrabold text-white transition hover:bg-violet-600/45">Browse all articles <ArrowUpRight size={16}/></Link>
               </div>
-            </section>
+            </div>
+            <LatestArticles/>
           </>}
 
-          <section id="game-library" className="scroll-mt-36">
+          {(!compactCatalogue || category !== "All" || Boolean(query.trim())) && <section id="game-library" className="scroll-mt-36">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div><h2 className="text-xl font-extrabold sm:text-2xl">{query.trim() ? "Search results" : category !== "All" ? `${category} games` : "Explore all games"}</h2><p className="mt-1 text-xs text-slate-400">{filtered.length} games available</p></div>
               {(category !== "All" || query.trim()) && <button onClick={() => {setCategory("All");setQuery("");setPage(1);}} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:text-white">Clear filters</button>}
@@ -318,7 +307,7 @@ export default function HomeClient({ initialGames }: Props) {
               <span className="px-3 text-sm text-slate-400">Page {page} / {maxPage}</span>
               <button disabled={page >= maxPage} onClick={() => {setPage((p) => Math.min(maxPage, p + 1));scrollToLibrary();}} className="rounded-lg border border-white/10 px-4 py-2 text-sm disabled:opacity-30">Next →</button>
             </div>}
-          </section>
+          </section>}
           <footer className="mt-14 border-t border-white/10 pt-6 text-xs leading-6 text-slate-500">JUDE PLAY — Free browser games, curated collections and original games by JUDE Game Studio.</footer>
         </div>
       </div>
