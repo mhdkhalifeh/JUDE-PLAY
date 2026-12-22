@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { supabase } from "@/app/lib/supabase";
 
+// Match the homepage: read the published catalog on each request.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 async function getStats() {
   const { data: games } = await supabase.from("games").select("*")  .eq("is_published", true);
 
