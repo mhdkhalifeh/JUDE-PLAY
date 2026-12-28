@@ -326,3 +326,6 @@ export default async function GamePage({ params }: PageProps) {
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;

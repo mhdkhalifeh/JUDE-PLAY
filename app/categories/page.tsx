@@ -23,7 +23,7 @@ async function getCategories() {
 export const metadata = {
   title: "Game Categories | JUDE Play",
   description:
-    "Browse all game categories on JUDE Play including action, racing, puzzle, adventure, arcade, sports and more.",
+    "Browse all game categories on JUDE Play by the types of games currently available.",
 };
 
 export default async function CategoriesPage() {
@@ -41,9 +41,7 @@ export default async function CategoriesPage() {
         </h1>
 
         <p className="mt-4 max-w-4xl text-slate-400">
-          Explore all game categories available on JUDE Play. Discover action,
-          arcade, puzzle, racing, sports, adventure and many more free browser
-          games.
+          Choose a category to see its published games, ratings and play counts.
         </p>
 
         <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
@@ -71,10 +69,7 @@ export default async function CategoriesPage() {
 
           <div className="mt-6 space-y-5 leading-8 text-slate-300">
             <p>
-              JUDE Play offers a wide variety of browser games designed for
-              players of all ages. Our collection includes action games,
-              puzzle games, racing games, arcade games, sports games and many
-              other genres.
+              Each category groups games by how you play. Open a game to see its controls and tips before starting.
             </p>
 
             <p>
@@ -94,3 +89,5 @@ export default async function CategoriesPage() {
     </main>
   );
 }
+export const dynamic = "force-dynamic";
+export const revalidate = 0;

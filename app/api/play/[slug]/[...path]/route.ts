@@ -27,13 +27,18 @@ export async function GET(request: Request, context: {params: Promise<Params>}) 
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!url || !key) return new NextResponse('Storage is not configured', {status:500});
     const admin = createClient(url, key, {auth:{persistSession:false, autoRefreshToken:false}});
+    const {data: published, error: lookupError} = await admin.from('games')
+      .select('slug').eq('slug', slug).eq('is_published', true).maybeSingle();
+    if (lookupError || !published) return new NextResponse(lookupError ? 'Game unavailable' : 'Game not found', {
+      status: lookupError ? 503 : 404, headers: {'Cache-Control':'no-store'}
+    });
     const {data, error} = await admin.storage.from('game-files').download(`${slug}/${filePath}`);
     if (error || !data) return new NextResponse('File not found', {status:404, headers:{'Cache-Control':'no-store'}});
     const extension = filePath.split('.').pop()?.toLowerCase() || '';
-    const versioned = parts[0] === 'releases' && parts.length >= 3;
     return new NextResponse(data, {headers:{
       'Content-Type':types[extension] || 'application/octet-stream',
-      'Cache-Control':extension === 'html' ? 'no-store' : versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=300',
+      'Cache-Control':'private, no-store',
+      'X-Robots-Tag':'noindex',
       'X-Content-Type-Options':'nosniff',
     }});
   } catch {

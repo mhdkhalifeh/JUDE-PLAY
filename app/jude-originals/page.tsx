@@ -24,7 +24,8 @@ async function getOriginalGames(): Promise<OriginalGame[]> {
     .from("games")
     .select("slug,title,image,description")
     .eq("is_published", true)
-    .in("slug", ["lahza", "judoku"]);
+    .in("slug", ["lahza", "judoku", ...Object.keys(studio)])
+    .order("created_at", { ascending: false });
 
   if (error) {
     console.error("Could not load JUDE originals:", error.message);
@@ -32,6 +33,20 @@ async function getOriginalGames(): Promise<OriginalGame[]> {
   }
   return data ?? [];
 }
+
+// Only verified studio titles belong here. Add the slug when releasing a new original.
+const studio: Record<string, [string, string, string]> = {
+  "hungry-hole-city-rush": ["Growth challenge", "Guide a hungry hole through the city. Start with small objects and grow until bigger targets fit.", "Plan a route through clusters of small objects."],
+  "arrow-master-bullseye-quest": ["Archery", "Draw the bow and time your release to hit the bullseye as the target moves.", "Aim ahead of the target."],
+  "dont-tap": ["Reflex challenge", "Decide when to tap and when to hold still as the instructions change.", "Read the whole prompt before reacting."],
+  "brick-blast-neon-breakout": ["Brick breaker", "Catch the ball on your paddle and send it through gaps in the neon bricks.", "Watch the return angle after each hit."],
+  "neon-snake-circuit-rush": ["Snake", "Collect food and steer a growing neon trail through tight turns without trapping yourself.", "Leave space for an escape route."],
+  "gravity-shift-dimension-flip": ["Gravity runner", "Flip between floor and ceiling to slip past obstacles as the pace rises.", "Check your landing spot before flipping."],
+  "magnet-mayhem-metal-rush": ["Magnet arcade", "Move the magnet across the arena to gather metal and build your score.", "Sweep through dense groups first."],
+  "merge-2048-neon-fusion": ["Number puzzle", "Slide matching tiles together to double their value. Keep an empty lane for the next merge.", "Build toward one corner."],
+  "tower-stack-sky-builder": ["Stacking", "Drop each moving floor over the last one. Overhangs shrink the space available for your next move.", "Follow the edge of the floor below."],
+  "cube-rush-hyper-run": ["Obstacle runner", "Guide your cube through a fast obstacle course and keep the run alive as the speed climbs.", "Look one obstacle ahead."],
+};
 
 const featured = [
   {
@@ -59,28 +74,18 @@ const featured = [
 
 export default async function JudeOriginalsPage() {
   const games = await getOriginalGames();
-  const lahza = games.find((game) => game.slug === "lahza");
-  const judoku = games.find((game) => game.slug === "judoku");
-
   const cards = [
-    {
-      ...featured[0],
-      href: SHOOTER_URL,
-      image: SHOOTER_IMAGE,
-      external: true,
-    },
-    {
-      ...featured[1],
-      href: lahza ? `/game/${lahza.slug}` : null,
-      image: lahza?.image ?? null,
-      external: false,
-    },
-    {
-      ...featured[2],
-      href: judoku ? `/game/${judoku.slug}` : null,
-      image: judoku?.image ?? null,
-      external: false,
-    },
+    { ...featured[0], href: SHOOTER_URL, image: SHOOTER_IMAGE, external: true },
+    ...games.map(game => {
+      const info = game.slug === "lahza" ? featured[1] :
+        game.slug === "judoku" ? featured[2] : {
+          name: game.title,
+          label: studio[game.slug][0],
+          description: studio[game.slug][1],
+          features: [studio[game.slug][2]],
+        };
+      return { ...info, href: `/game/${game.slug}`, image: game.image, external: false };
+    }),
   ];
 
   return (
@@ -105,7 +110,7 @@ export default async function JudeOriginalsPage() {
         <section aria-labelledby="original-games-title">
           <div className="mb-5">
             <h2 id="original-games-title" className="text-2xl font-black sm:text-3xl">Explore our games</h2>
-            <p className="mt-2 text-sm text-slate-400">Three original experiences. Choose your next challenge.</p>
+            <p className="mt-2 text-sm text-slate-400">Space Shooter opens in a new tab. Choose your next challenge.</p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -150,7 +155,7 @@ export default async function JudeOriginalsPage() {
         <section className="mt-12 rounded-3xl border border-white/10 bg-[#151725] p-6 sm:p-9">
           <h2 className="text-2xl font-black">Why JUDE Originals?</h2>
           <p className="mt-4 max-w-4xl text-sm leading-8 text-slate-300 sm:text-base">
-            JUDE Game Studio develops its own browser game experiences with different goals and mechanics. You can test reaction and movement in Space Shooter, challenge your sense of timing in LAHZA, or practice deduction in JUDOKU. These titles are distinct from third-party games available elsewhere in our catalog.
+            JUDE Game Studio develops its own browser game experiences with different goals and mechanics. You can test reaction and movement in Space Shooter, challenge your sense of timing in LAHZA, or practice deduction in JUDOKU.
           </p>
           <Link href="/" className="mt-6 inline-flex rounded-xl border border-white/15 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">Browse all games →</Link>
         </section>
@@ -158,3 +163,6 @@ export default async function JudeOriginalsPage() {
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;

@@ -84,7 +84,7 @@ export default async function CategoryPage({
       )
       .eq("is_published", true)
       .ilike("category", cleanCategory)
-      .order("plays", { ascending: false }),
+      .order("plays", { ascending: false, nullsFirst: false }).order("slug"),
 
     getRatingStats(),
   ]);
@@ -164,8 +164,8 @@ export default async function CategoryPage({
                       </h2>
 
                       <p className="mt-3 line-clamp-3 text-sm text-slate-400">
-                        {game.meta ||
-                          game.description ||
+                        {game.description ||
+                          game.meta ||
                           `Play ${game.title} on JUDE Play.`}
                       </p>
 
@@ -195,3 +195,6 @@ export default async function CategoryPage({
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;

@@ -30,7 +30,7 @@ export default function ArticleCard({ article }: { article: ArticleCardData }) {
         <div className="p-5">
           <p dir="auto" className="text-xs font-bold text-cyan-300">{categoryLabel(article.category)}</p>
           <h3 dir="auto" className="mt-2 text-lg font-extrabold leading-snug text-white group-hover:text-fuchsia-200">{article.title}</h3>
-          {article.excerpt?.trim() && <p dir="auto" className="mt-2 line-clamp-2 text-sm leading-6 text-slate-300">{article.excerpt.trim()}</p>}
+          {article.excerpt?.trim() && <p dir="auto" className="mt-2 line-clamp-2 text-sm leading-6 text-slate-300">{article.excerpt.trim().replace(/([.!?])\s+Copy$/, "$1")}</p>}
         </div>
       </Link>
     </article>

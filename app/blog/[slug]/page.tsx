@@ -262,7 +262,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             {article.excerpt?.trim() && (
               <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
-                {article.excerpt.trim()}
+                {article.excerpt.trim().replace(/([.!?])\s+Copy$/, "$1")}
               </p>
             )}
 

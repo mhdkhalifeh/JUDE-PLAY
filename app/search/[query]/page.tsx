@@ -98,7 +98,7 @@ export default async function SearchPage({
         .or(
           `title.ilike.%${safeQuery}%,category.ilike.%${safeQuery}%,meta.ilike.%${safeQuery}%,description.ilike.%${safeQuery}%`
         )
-        .order("plays", { ascending: false });
+        .order("plays", { ascending: false, nullsFirst: false }).order("slug");
 
       if (error) {
         console.error("Search error:", error.message);
@@ -183,8 +183,8 @@ export default async function SearchPage({
                       </h2>
 
                       <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-400">
-                        {game.meta ||
-                          game.description ||
+                        {game.description ||
+                          game.meta ||
                           `Play ${game.title} on JUDE Play.`}
                       </p>
 
@@ -214,3 +214,6 @@ export default async function SearchPage({
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;

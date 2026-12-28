@@ -6,12 +6,12 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 async function getStats() {
-  const { data: games } = await supabase.from("games").select("*")  .eq("is_published", true);
+  const { data: games } = await supabase.from("games").select("id,title,slug,description,meta,category,plays")  .eq("is_published", true);
 
   const totalGames = games?.length || 0;
 
   const totalPlays =
-    games?.reduce((sum, game: any) => sum + (game.plays || 0), 0) || 0;
+    games?.reduce((sum, game: any) => sum + Number(game.plays || 0), 0) || 0;
 
   const categories = [
     ...new Set(games?.map((game: any) => game.category).filter(Boolean)),
@@ -103,7 +103,7 @@ export default async function StatsPage() {
         )}
 
         <section className="mt-12 rounded-3xl border border-white/10 bg-slate-950 p-8">
-          <h2 className="text-3xl font-black">Top 10 Games</h2>
+          <h2 className="text-3xl font-black">Most Played Games</h2>
 
           <div className="mt-8 grid gap-4">
             {stats.topGames.map((game: any, index: number) => (
@@ -152,3 +152,5 @@ export default async function StatsPage() {
     </main>
   );
 }
+export const dynamic = "force-dynamic";
+export const revalidate = 0;

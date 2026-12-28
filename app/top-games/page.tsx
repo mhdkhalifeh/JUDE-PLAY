@@ -30,7 +30,7 @@ async function getGames() {
       "id, title, slug, image, description, meta, category, plays"
     )
     .eq("is_published", true)
-    .order("plays", { ascending: false })
+    .order("plays", { ascending: false, nullsFirst: false }).order("slug")
     .limit(50);
 
   if (error) {
@@ -60,9 +60,9 @@ async function getRatingStats() {
 }
 
 export const metadata = {
-  title: "Top 50 Browser Games | JUDE Play",
+  title: "Top Browser Games | JUDE Play",
   description:
-    "Explore the most played browser games on JUDE Play, including action, puzzle, racing and arcade games with real player ratings.",
+    "Explore the most played browser games on JUDE Play, ranked by recorded plays.",
   alternates: {
     canonical: "https://www.jude-play.com/top-games",
   },
@@ -82,14 +82,12 @@ export default async function TopGamesPage() {
         </p>
 
         <h1 className="mt-4 text-4xl font-black md:text-5xl">
-          Top 50 Browser Games
+          Top Browser Games
         </h1>
 
         <p className="mt-4 max-w-4xl leading-7 text-slate-400">
           Discover the most played games on JUDE Play.
-          Explore action, puzzle, racing and arcade games,
-          compare real player ratings, and find your next
-          favorite game.
+          Compare play counts and player ratings to choose your next game.
         </p>
 
         <p className="mt-3 text-sm text-slate-500">
@@ -179,3 +177,6 @@ export default async function TopGamesPage() {
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;

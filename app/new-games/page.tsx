@@ -61,7 +61,7 @@ async function getRatingStats() {
 export const metadata = {
   title: "New Browser Games | JUDE Play",
   description:
-    "Play the newest free browser games on JUDE Play. Discover fresh HTML5 games across action, puzzle, racing, arcade and more.",
+    "Play the newest free browser games on JUDE Play. Discover fresh HTML5 games sorted by date added.",
   alternates: {
     canonical: "https://www.jude-play.com/new-games",
   },
@@ -86,8 +86,7 @@ export default async function NewGamesPage() {
 
         <p className="mt-4 max-w-4xl leading-7 text-slate-400">
           Discover the latest games added to JUDE Play.
-          Play new action, puzzle, racing, arcade, adventure
-          and casual browser games instantly without downloads.
+          Play directly in your browser instantly without downloads.
         </p>
 
         <p className="mt-3 text-sm text-slate-500">
@@ -165,3 +164,6 @@ export default async function NewGamesPage() {
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
