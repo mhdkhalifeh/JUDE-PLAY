@@ -178,5 +178,3 @@ export default async function TopGamesPage() {
   );
 }
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
