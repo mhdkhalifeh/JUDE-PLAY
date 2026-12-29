@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.jude-play.com/privacy" },
 };
 
-const updated = "November 21, 2026";
+const updated = "December 29, 2026";
 
 const navigation = [
   { id: "who-we-are", title: "1. Who we are" },
@@ -127,7 +127,7 @@ export default function PrivacyPage() {
                 <li><strong>Vercel:</strong> website hosting and delivery. <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel Privacy Policy</a>.</li>
                 <li><strong>Google Analytics:</strong> website measurement where enabled. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
                 <li><strong>Google AdSense:</strong> an advertising service for which JUDE Play may display advertising or related scripts when configured. Advertising availability depends on approval and implementation. <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses information in advertising</a>.</li>
-                <li><strong>External game providers:</strong> providers of embedded or externally hosted games, including GameMonetize, which may process information within their own game environments.</li>
+                <li><strong>External game providers:</strong> providers of embedded or externally hosted games, which may process information when you load a game they host.</li>
               </ul>
               <p>We may also disclose information where legally required or reasonably necessary to protect the website and its users. This policy does not claim that every provider above receives every category of data.</p>
             </Section>
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
             <Section id="games" title="7. Third-party games">
               <p>Some games on JUDE Play are embedded from external services. When you start such a game, the game provider may receive technical information, such as your IP address and browser details, and may use its own cookies, analytics or advertising technologies.</p>
               <p>The provider’s processing is governed by its own privacy practices. We recommend reviewing relevant game-provider notices before playing. Games developed by JUDE Game Studio may have additional game-specific features described in their interfaces.</p>
-              <p>Where available, refer to <a href="https://gamemonetize.com/" target="_blank" rel="noopener noreferrer">GameMonetize</a> for information about its services and applicable policies.</p>
+              <p>If you open a game hosted by GameMonetize, refer to <a href="https://gamemonetize.com/" target="_blank" rel="noopener noreferrer">GameMonetize</a> for information about its services and applicable policies.</p>
             </Section>
 
             <Section id="retention" title="8. How long information is kept">
