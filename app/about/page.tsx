@@ -1,7 +1,9 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "About JUDE Play",
   description:
-    "Learn more about JUDE Play, our mission, browser games, HTML5 gaming and our growing online gaming platform.",
+    "Meet JUDE Game Studio and explore the logic puzzles, timing challenges and arcade games we make for the browser.",
 };
 
 export default function AboutPage() {
@@ -17,154 +19,31 @@ export default function AboutPage() {
         </h1>
 
         <p className="mt-6 leading-8 text-slate-300">
-          JUDE Play is a modern browser gaming platform dedicated to providing
-          free, instant and accessible online entertainment for players around
-          the world. Our mission is simple: make gaming easy, fast and
-          enjoyable without requiring downloads, installations or expensive
-          hardware.
+          JUDE Play is the home of JUDE Game Studio on the web. We build games you can
+          play in a browser and write guides to help you get more out of each session.
+          You can start a game without creating an account or installing an app.
         </p>
-
-        <p className="mt-6 leading-8 text-slate-300">
-          The platform offers a growing collection of HTML5 browser games across
-          multiple categories including action, puzzle, arcade, racing,
-          sports, adventure, multiplayer and hypercasual games. Every title is
-          selected to provide an engaging experience while remaining easy to
-          access from any modern web browser.
-        </p>
-
-        <p className="mt-6 leading-8 text-slate-300">
-          Unlike traditional gaming platforms that require large downloads and
-          frequent updates, JUDE Play allows players to start gaming
-          immediately. Whether you are using a desktop computer, laptop, tablet
-          or mobile device, our games are designed to load quickly and provide
-          smooth gameplay experiences.
-        </p>
-
         <section className="mt-12 rounded-3xl border border-white/10 bg-slate-950 p-8">
-          <h2 className="text-3xl font-black">Our Mission</h2>
-
-          <p className="mt-6 leading-8 text-slate-300">
-            At JUDE Play, we believe gaming should be available to everyone.
-            We focus on simplicity, accessibility and variety, ensuring that
-            players of all ages can discover games that match their interests
-            and skill levels.
-          </p>
-
-          <p className="mt-6 leading-8 text-slate-300">
-            Our goal is to create a platform where users can explore hundreds
-            of games, discover new favorites and enjoy quality entertainment
-            without unnecessary barriers.
-          </p>
-        </section>
-
-        <section className="mt-12 rounded-3xl border border-white/10 bg-slate-950 p-8">
-          <h2 className="text-3xl font-black">Why Choose JUDE Play?</h2>
-
-          <ul className="mt-6 space-y-4 text-slate-300">
-            <li>✓ Free browser-based gaming</li>
-            <li>✓ No downloads or installations required</li>
-            <li>✓ Fast loading HTML5 games</li>
-            <li>✓ Multiple game categories</li>
-            <li>✓ Mobile and desktop compatibility</li>
-            <li>✓ Regularly updated game library</li>
-            <li>✓ Simple and user-friendly experience</li>
-          </ul>
-
-          <p className="mt-6 leading-8 text-slate-300">
-            We continuously work to improve the platform by adding new content,
-            improving navigation and helping players discover exciting games
-            through categories, statistics and recommendations.
-          </p>
-        </section>
-
-        <section className="mt-12 rounded-3xl border border-white/10 bg-slate-950 p-8">
-          <h2 className="text-3xl font-black">Game Categories</h2>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div>
-              <h3 className="text-xl font-bold">Action Games</h3>
-              <p className="mt-3 text-slate-300">
-                Fast-paced experiences that challenge reflexes and
-                decision-making skills.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-bold">Puzzle Games</h3>
-              <p className="mt-3 text-slate-300">
-                Brain-training games designed to improve logic, focus and
-                problem-solving abilities.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-bold">Racing Games</h3>
-              <p className="mt-3 text-slate-300">
-                Speed-focused challenges where players compete against time,
-                opponents or obstacles.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-bold">Arcade Games</h3>
-              <p className="mt-3 text-slate-300">
-                Classic gameplay concepts with modern browser technology.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-bold">Sports Games</h3>
-              <p className="mt-3 text-slate-300">
-                Competitive experiences inspired by real-world sports and
-                activities.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-bold">Adventure Games</h3>
-              <p className="mt-3 text-slate-300">
-                Exploration-focused games that encourage discovery and
-                progression.
-              </p>
-            </div>
+          <h2 className="text-3xl font-black">What we make</h2>
+          <div className="mt-6 space-y-5 leading-8 text-slate-300 [&_a]:text-fuchsia-300 [&_a]:underline">
+            <p>In <Link href="/game/lahza">LAHZA</Link>, try to stop a timer at a target.
+              Hide the clock on your next attempt and see how well you can judge time without watching the digits.</p>
+            <p>In <Link href="/game/judoku">JUDOKU</Link>, each child needs a separate row,
+              column and colored region. Even diagonal neighbors are too close. Start with a small region
+              and mark the squares you can rule out before placing anyone.</p>
+            <p>For a test of precision, try <Link href="/game/arrow-master-bullseye-quest">Arrow Master</Link>.
+              Watch a moving target change direction before you release your first arrow.</p>
+            <p><Link href="/jude-originals">Explore JUDE Originals</Link> or browse our <Link href="/categories">game categories</Link>.</p>
           </div>
         </section>
-
         <section className="mt-12 rounded-3xl border border-white/10 bg-slate-950 p-8">
-          <h2 className="text-3xl font-black">
-            Accessibility and Performance
-          </h2>
-
-          <p className="mt-6 leading-8 text-slate-300">
-            One of the biggest advantages of browser gaming is convenience.
-            Players can enjoy games instantly without consuming storage space
-            or installing software. JUDE Play takes advantage of modern web
-            technologies to provide smooth and responsive gameplay directly
-            through the browser.
-          </p>
-
-          <p className="mt-6 leading-8 text-slate-300">
-            The platform is optimized to work on a wide range of devices,
-            helping players enjoy gaming wherever they are.
-          </p>
-        </section>
-
-        <section className="mt-12 rounded-3xl border border-white/10 bg-slate-950 p-8">
-          <h2 className="text-3xl font-black">Growing Every Day</h2>
-
-          <p className="mt-6 leading-8 text-slate-300">
-            The JUDE Play library continues to grow with new titles being added
-            regularly. We are committed to expanding our collection and
-            improving the overall user experience through better discovery
-            tools, enhanced statistics, useful gaming guides and
-            community-focused features.
-          </p>
-
-          <p className="mt-6 leading-8 text-slate-300">
-            As our platform evolves, our commitment remains the same:
-            delivering high-quality browser gaming that is simple, enjoyable
-            and accessible for everyone.
-          </p>
+          <h2 className="text-3xl font-black">Help with a game</h2>
+          <p className="mt-6 leading-8 text-slate-300">Each game page includes controls and tips.
+            Our <Link className="text-fuchsia-300 underline" href="/blog">guides</Link> also cover
+            topics like local saves, multiplayer setup and choosing a device.</p>
+          <p className="mt-6 leading-8 text-slate-300">If a game stalls or a guide needs a correction,
+            <Link className="text-fuchsia-300 underline" href="/contact"> contact us</Link> with the page link,
+            your device and browser, and what happened. Please leave out passwords and account details.</p>
         </section>
       </div>
     </main>
