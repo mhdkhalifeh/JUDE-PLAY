@@ -28,7 +28,7 @@ const faqs = [
   {
     question: "What types of games are available?",
     answer:
-      "JUDE Play includes action, puzzle, racing, arcade, sports, adventure, hypercasual and many other game categories.",
+      "Browse Puzzle for logic games like JUDOKU, Arcade for timing challenges like LAHZA, or Skill for precision games like Arrow Master. The Categories page lists the groups currently available.",
   },
   {
     question: "How often are new games added?",
