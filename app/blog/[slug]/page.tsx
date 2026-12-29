@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import sanitizeHtml from "sanitize-html";
 import ArticleEngagement from "./ArticleEngagement";
-import ArticleCard, { ARTICLE_CARD_FIELDS } from "../ArticleCard";
+import ArticleCard, { ArticleByline, ARTICLE_AUTHOR, ARTICLE_CARD_FIELDS } from "../ArticleCard";
 
 export const revalidate = 60;
 
@@ -150,17 +150,7 @@ function renderSafeArticleHtml(content: string): string {
   });
 }
 
-function formattedDate(value: string | null): string | null {
-  if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(date);
-}
+
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -188,6 +178,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: canonical,
       siteName: "JUDE Play",
       type: "article",
+      authors: [ARTICLE_AUTHOR],
       ...(article.published_at && !Number.isNaN(Date.parse(article.published_at))
         ? { publishedTime: new Date(article.published_at).toISOString() }
         : {}),
@@ -223,7 +214,10 @@ export default async function BlogPostPage({ params }: PageProps) {
   );
   const game = gameResult?.data;
 
-  const body = (article.content || "").trimStart();
+  const body = (article.content || "").trimStart().replace(
+    /^(<h1>[^<]*<\/h1>)?\s*<p><em>(?:[A-Za-z]+ \d{1,2}, \d{4} \| )?[^<|]+ \| JUDE PLAY<\/em><\/p>/i,
+    "$1"
+  );
   const repeatedTitle = `<h1>${article.title}</h1>`;
   const safeHtml = comparisonTables(renderSafeArticleHtml(
     body.startsWith(repeatedTitle) ? body.slice(repeatedTitle.length) : body
@@ -231,7 +225,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const defaultQuestion = /\p{Script=Arabic}/u.test(article.title)
     ? `شو بتحب تضيف على مقال «${article.title}»؟`
     : `What would you add to “${article.title}”?`;
-  const dateLabel = formattedDate(article.published_at);
+
   const cover = absoluteHttpUrl(article.cover_image);
   const canonical = articleUrl(article.slug);
   const description =
@@ -250,6 +244,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     ...(article.published_at && !Number.isNaN(Date.parse(article.published_at))
       ? { datePublished: new Date(article.published_at).toISOString() }
       : {}),
+    author: { "@type": "Person", name: ARTICLE_AUTHOR },
     publisher: { "@type": "Organization", name: "JUDE Play", url: SITE_URL },
   };
 
@@ -290,11 +285,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </p>
             )}
 
-            {dateLabel && (
-              <p className="mt-5 text-sm text-slate-400">
-                Published <time dateTime={article.published_at || undefined}>{dateLabel}</time>
-              </p>
-            )}
+            <ArticleByline publishedAt={article.published_at} />
           </div>
 
           {cover && (
