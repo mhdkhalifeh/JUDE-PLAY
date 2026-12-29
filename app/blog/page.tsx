@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import ArticleBrowser from "./ArticleBrowser";
-import { ARTICLE_CARD_FIELDS, articleHref } from "./ArticleCard";
+import { ArticleByline, ARTICLE_CARD_FIELDS, articleHref } from "./ArticleCard";
 import { createClient } from "@supabase/supabase-js";
 
 export const revalidate = 60;
@@ -44,6 +44,7 @@ export default async function BlogPage() {
             </div>
             <div className="flex flex-col items-start justify-center p-6 sm:p-9">
               <h2 dir="auto" className="text-2xl font-black leading-snug sm:text-4xl">{featured.title}</h2>
+              <ArticleByline publishedAt={featured.published_at} />
               <Link href={articleHref(featured.slug)} className="mt-6 rounded-xl bg-fuchsia-600 px-5 py-3 text-sm font-bold hover:bg-fuchsia-500 focus-visible:outline focus-visible:outline-cyan-300">
                 Read article
               </Link>
