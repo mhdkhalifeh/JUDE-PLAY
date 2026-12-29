@@ -86,6 +86,26 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#39;");
 }
 
+// Keep comparisons editable as Tiptap lists. Only convert plain, rectangular
+// rows with a bold pipe-separated header. Other lists keep their original markup.
+function comparisonTables(html: string): string {
+  return html.replace(/<ul>((?:<li><p><strong>[^<>]+<\/strong>[^<>]*<\/p><\/li>\s*)+)<\/ul>/g,
+    (original: string, list: string) => {
+      const rows = list.trim().split(/<\/li>\s*/).filter(Boolean).map(row =>
+        row.replace(/^<li><p><strong>/, "").replace("</strong>", "")
+          .replace(/<\/p>$/, "").split(" | ").map(cell => cell.trim()));
+      const width = rows[0]?.length ?? 0;
+      if (!/^<li><p><strong>[^<>]+ \| [^<>]+<\/strong><\/p>/.test(list) ||
+          width < 2 || width > 4 || rows.length < 2 ||
+          rows.some(row => row.length !== width || row.some(cell => !cell))) return original;
+      const head = rows[0].map(cell => '<th scope="col">' + cell + '</th>').join("");
+      const body = rows.slice(1).map(row => '<tr><th scope="row">' + row[0] +
+        '</th>' + row.slice(1).map(cell => '<td>' + cell + '</td>').join("") + '</tr>').join("");
+      return '<div class="my-6 overflow-x-auto rounded-xl border border-white/15" tabindex="0" role="region" aria-label="Comparison"><table class="w-full text-left text-sm leading-6 [&_th]:p-3 [&_td]:p-3 [&_th]:align-top [&_td]:align-top [&_th]:min-w-32 [&_td]:min-w-36 [&_thead]:bg-violet-950 [&_thead]:text-white [&_tbody_tr:nth-child(even)]:bg-white/5"><thead><tr>' +
+        head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+    });
+}
+
 function renderSafeArticleHtml(content: string): string {
   const isHtml = /^\s*<(?:p|h[1-6]|div|ul|ol|blockquote|pre|figure|article|section|strong|em|a|img|br)\b/i.test(content);
   const rawHtml = isHtml
@@ -203,7 +223,11 @@ export default async function BlogPostPage({ params }: PageProps) {
   );
   const game = gameResult?.data;
 
-  const safeHtml = renderSafeArticleHtml(article.content || "");
+  const body = (article.content || "").trimStart();
+  const repeatedTitle = `<h1>${article.title}</h1>`;
+  const safeHtml = comparisonTables(renderSafeArticleHtml(
+    body.startsWith(repeatedTitle) ? body.slice(repeatedTitle.length) : body
+  ));
   const defaultQuestion = /\p{Script=Arabic}/u.test(article.title)
     ? `شو بتحب تضيف على مقال «${article.title}»؟`
     : `What would you add to “${article.title}”?`;
