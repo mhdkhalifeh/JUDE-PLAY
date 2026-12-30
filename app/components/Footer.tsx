@@ -36,6 +36,7 @@ export default function Footer() {
           <div className="mt-4 space-y-3 text-slate-400">
             <Link href="/blog">Blog</Link><br />
             <Link href="/faq">FAQ</Link><br />
+            <Link href="/gaming-tools">Gaming Tools</Link><br />
             <Link href="/stats">Statistics</Link><br />
             <Link href="/contact">Contact</Link>
           </div>
