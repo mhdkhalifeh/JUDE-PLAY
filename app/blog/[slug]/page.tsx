@@ -1,3 +1,4 @@
+import FpsComparison from "../FpsComparison";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -287,6 +288,8 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             <ArticleByline publishedAt={article.published_at} />
           </div>
+
+          {article.slug === "120-fps-vs-60-fps-gaming-explained" && <FpsComparison />}
 
           {cover && (
             <div className="mx-5 overflow-hidden rounded-2xl border border-white/10 sm:mx-9 md:mx-12">
