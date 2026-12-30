@@ -289,7 +289,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <ArticleByline publishedAt={article.published_at} />
           </div>
 
-          {article.slug === "120-fps-vs-60-fps-gaming-explained" && <FpsComparison />}
+          {article.slug === "120-fps-vs-60-fps-gaming-explained" && <div id="fps-test" className="scroll-mt-24"><FpsComparison /></div>}
 
           {cover && (
             <div className="mx-5 overflow-hidden rounded-2xl border border-white/10 sm:mx-9 md:mx-12">
@@ -312,6 +312,16 @@ export default async function BlogPostPage({ params }: PageProps) {
               <p className="text-slate-400">Article content is not available yet.</p>
             )}
 
+            {["120-fps-vs-60-fps-gaming-explained", "best-free-pc-games-2026", "best-gaming-laptops-2026-buying-guide"].includes(article.slug) && (
+              <aside className="my-8 rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-5">
+                <h2 className="text-xl font-bold">Try the gaming tools</h2>
+                <div className="mt-3 flex flex-wrap gap-4 text-sm font-bold text-cyan-200">
+                  <Link href="/gaming-tools#click-speed">Test click speed →</Link>
+                  <Link href="/gaming-tools#reaction">Check reaction time →</Link>
+                  <Link href="/gaming-tools#sensitivity">Convert mouse sensitivity →</Link>
+                </div>
+              </aside>
+            )}
             <ArticleEngagement
               key={article.id}
               articleId={article.id}
