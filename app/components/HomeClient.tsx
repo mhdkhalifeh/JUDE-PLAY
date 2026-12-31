@@ -9,7 +9,6 @@ import {
 import { supabase } from "@/app/lib/supabase";
 import LatestArticles from "@/app/blog/LatestArticles";
 
-const SPACE_SHOOTER_URL = "https://jude-space-shooter.vercel.app/";
 const SPACE_SHOOTER_IMAGE = "/images/jude-space-shooter.webp";
 
 type Game = {
@@ -33,6 +32,7 @@ function shortNumber(n: number) {
 
 export default function HomeClient({ initialGames }: Props) {
   const games = initialGames;
+  const shooter = games.find(game => game.slug === "jude-space-shooter");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recentlyPlayed, setRecentlyPlayed] = useState<Game[]>([]);
   const [ratingStats, setRatingStats] = useState<Record<string, Rating>>({});
@@ -118,7 +118,7 @@ export default function HomeClient({ initialGames }: Props) {
   // On a small catalogue, do not repeat the same games across several shelves.
   const compactCatalogue = games.length <= 6;
   const originalGames = [judoku, lahza].filter((game): game is Game => Boolean(game));
-  const showcaseGames = [...originalGames, ...games.filter((game) => !originalGames.some((g) => g.id === game.id))].slice(0, 6);
+  const showcaseGames = [...originalGames, ...games.filter((game) => game !== shooter && !originalGames.some((g) => g.id === game.id))].slice(0, 6);
   const topPicks = popular.slice(0, 10);
   const featured = popular.slice(10, 26);
   const filtered = useMemo(() => games.filter((game) => {
@@ -241,7 +241,7 @@ export default function HomeClient({ initialGames }: Props) {
         <div className="min-w-0 px-4 pb-16 pt-5 sm:px-6 lg:px-7">
           {!query.trim() && category === "All" && <>
             <section className="mb-9 overflow-hidden rounded-[26px] border border-white/10 bg-[#14182b] shadow-[0_16px_55px_rgba(0,0,0,.22)]" aria-label="Welcome to JUDE PLAY">
-              <div className="grid items-stretch md:grid-cols-[1fr_1.06fr]">
+              <div className={shooter ? "grid items-stretch md:grid-cols-[1fr_1.06fr]" : "grid items-stretch"}>
                 <div className="relative z-10 flex flex-col items-start justify-center gap-4 p-6 sm:p-9 lg:p-11">
                   <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-cyan-300"><Zap size={13}/> JUDE GAME STUDIO</span>
                   <h1 className="max-w-xl text-3xl font-black leading-tight tracking-tight sm:text-4xl xl:text-5xl">Great games. <span className="text-violet-400">Just one click away.</span></h1>
@@ -251,11 +251,11 @@ export default function HomeClient({ initialGames }: Props) {
                     <Link href="/blog" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-5 py-3 text-sm font-bold text-white transition hover:bg-white/[0.12]">Gaming guides <ArrowUpRight size={15}/></Link>
                   </div>
                 </div>
-                <a href={SPACE_SHOOTER_URL} target="_blank" rel="noopener noreferrer" className="group relative min-h-[235px] overflow-hidden bg-[#081527] md:min-h-[330px]" aria-label="Play JUDE Space Shooter (opens in a new tab)">
-                  <img src={SPACE_SHOOTER_IMAGE} alt="JUDE Space Shooter game artwork" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+                {shooter && <Link href={`/game/${shooter.slug}`} className="group relative min-h-[235px] overflow-hidden bg-[#081527] md:min-h-[330px]" aria-label={`Play ${shooter.title}`}>
+                  <img src={shooter.image || SPACE_SHOOTER_IMAGE} alt={shooter.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080d19]/95 via-transparent to-transparent md:bg-gradient-to-r md:from-[#14182b]/70 md:via-transparent md:to-transparent"/>
                   <span className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-black/55 px-3 py-2 text-xs font-bold text-white backdrop-blur">Play Space Shooter <ArrowUpRight size={14}/></span>
-                </a>
+                </Link>}
               </div>
             </section>
 
