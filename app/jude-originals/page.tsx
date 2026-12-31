@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.jude-play.com/jude-originals" },
 };
 
-const SHOOTER_URL = "https://jude-space-shooter.vercel.app/";
-const SHOOTER_IMAGE = "/images/jude-space-shooter.webp";
-
 type OriginalGame = {
   slug: string;
   title: string;
@@ -24,7 +21,7 @@ async function getOriginalGames(): Promise<OriginalGame[]> {
     .from("games")
     .select("slug,title,image,description")
     .eq("is_published", true)
-    .in("slug", ["lahza", "judoku", ...Object.keys(studio)])
+    .in("slug", ["jude-space-shooter", "lahza", "judoku", ...Object.keys(studio)])
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -74,19 +71,18 @@ const featured = [
 
 export default async function JudeOriginalsPage() {
   const games = await getOriginalGames();
-  const cards = [
-    { ...featured[0], href: SHOOTER_URL, image: SHOOTER_IMAGE, external: true },
-    ...games.map(game => {
-      const info = game.slug === "lahza" ? featured[1] :
+  const cards = games.map(game => {
+      const info = game.slug === "jude-space-shooter" ? {
+        ...featured[0], name: game.title, description: game.description || featured[0].description,
+      } : game.slug === "lahza" ? featured[1] :
         game.slug === "judoku" ? featured[2] : {
           name: game.title,
           label: studio[game.slug][0],
           description: studio[game.slug][1],
           features: [studio[game.slug][2]],
         };
-      return { ...info, href: `/game/${game.slug}`, image: game.image, external: false };
-    }),
-  ];
+      return { ...info, href: `/game/${game.slug}`, image: game.image };
+    });
 
   return (
     <main className="min-h-screen bg-[#0d0e16] px-4 pb-20 pt-9 text-white sm:px-6 lg:px-8">
@@ -110,7 +106,7 @@ export default async function JudeOriginalsPage() {
         <section aria-labelledby="original-games-title">
           <div className="mb-5">
             <h2 id="original-games-title" className="text-2xl font-black sm:text-3xl">Explore our games</h2>
-            <p className="mt-2 text-sm text-slate-400">Space Shooter opens in a new tab. Choose your next challenge.</p>
+            <p className="mt-2 text-sm text-slate-400">Choose your next challenge.</p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -133,19 +129,9 @@ export default async function JudeOriginalsPage() {
                       <li key={feature} className="flex items-start gap-2"><span className="text-cyan-400" aria-hidden="true">✦</span>{feature}</li>
                     ))}
                   </ul>
-                  {game.href ? (
-                    game.external ? (
-                      <a href={game.href} target="_blank" rel="noopener noreferrer" className="mt-6 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 text-center text-sm font-extrabold text-white transition hover:brightness-110">
-                        Play {game.name} ↗
-                      </a>
-                    ) : (
-                      <Link href={game.href} className="mt-6 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 text-center text-sm font-extrabold text-white transition hover:brightness-110">
+                  <Link href={game.href} className="mt-6 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 text-center text-sm font-extrabold text-white transition hover:brightness-110">
                         Play {game.name} →
                       </Link>
-                    )
-                  ) : (
-                    <p className="mt-6 rounded-xl border border-white/10 px-5 py-3 text-center text-sm text-slate-400">Not currently available</p>
-                  )}
                 </div>
               </article>
             ))}
